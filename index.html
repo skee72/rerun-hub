@@ -168,7 +168,7 @@ const SHOWS = [
  {d:1990,t:"Silk Stalkings",y:"1991–1999",g:"Crime drama",src:"yt",id:"gO8p6nPO76s",ep:"“Pulp Addiction” (S5 E1)",by:"Shout! Studios"},
  {d:1990,t:"The Red Green Show",y:"1991–2006",g:"Comedy",src:"yt",id:"wE6qdypK1a4",ep:"“Snowed In” (Episode 237)",by:"RedGreenTV (official channel)"},
  {d:1990,t:"Highlander: The Series",y:"1992–1998",g:"Fantasy action",src:"yt",id:"FG84k0HPLPQ",ep:"“The Gathering” (S1 E1)",by:"Cineverse"},
- {d:1990,t:"Beverly Hills, 90210",y:"1990–2000",g:"Teen drama",src:"yt",id:"E1SG1har_nM",clip:1,ep:"Official clip — the first day of senior year",by:"Beverly Hills 90210 (official channel)"},
+ {d:1990,t:"Beverly Hills, 90210",y:"1990–2000",g:"Teen drama",src:"yt",id:"-d4052aWdfY",clip:1,full:"4JAqjnNytPw",fullLabel:"Full pilot free on YouTube",ep:"Official compilation — Brenda & Dylan's relationship timeline (78 min)",by:"Paramount Plus"},
  {d:1990,t:"Friends",y:"1994–2004",g:"Sitcom",src:"yt",id:"6nVAQaiLNkY",clip:1,ep:"Official compilation — the whole gang, Season 3 (37 min)",by:"Friends (official channel)"},
  {d:1990,t:"NewsRadio",y:"1995–1999",g:"Sitcom",src:"yt",id:"AkmdHYSbTS8",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"},
  {d:1990,t:"Goosebumps",y:"1995–1998",g:"Kids' horror anthology",src:"yt",id:"tb32iU1VAmY",ep:"Season 1 marathon",by:"Goosebumps (Scholastic)"},
@@ -297,7 +297,7 @@ function showModal(o){
 function openShow(i){
   const s = SHOWS[i]; if(!s) return;
   showModal({title:s.t+" ("+s.y+")", sub:s.ep+" · via "+s.by, embed:embedUrl(s),
-    b1:[s.src==="ia" ? "Open on Internet Archive" : "Open on YouTube", pageUrl(s)],
+    b1:s.full ? [s.fullLabel || "Full episode on YouTube", "https://www.youtube.com/watch?v="+s.full] : [s.src==="ia" ? "Open on Internet Archive" : "Open on YouTube", pageUrl(s)],
     b2:s.clip ? ["Where to watch", "https://www.justwatch.com/us/search?q="+enc(s.t)] : ["More episodes", moreUrl(s)]});
 }
 function openMore(d, i){
