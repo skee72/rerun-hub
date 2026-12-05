@@ -64,6 +64,7 @@ section.decade{padding:28px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips a{font-size:13px;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
 .chips a:hover{border-color:var(--dc)}
+.chips a b{color:var(--dc)}
 .empty{color:var(--muted);padding:30px 0;text-align:center;display:none}
 
 /* player */
@@ -123,57 +124,59 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px soli
 // src: yt = YouTube video, ytl = YouTube playlist, ia = Internet Archive item
 const SHOWS = [
  // ---------- 1960s ----------
+ {d:1960,t:"The Rifleman",y:"1958–1963",g:"Western",src:"yt",id:"LRpEpIGpxrE",ep:"“The Sharpshooter” (S1 E1)",by:"The Rifleman – Full Episodes"},
  {d:1960,t:"The Andy Griffith Show",y:"1960–1968",g:"Sitcom",src:"ia",id:"Andy_Griffith_The_Loaded_Goat",ep:"“The Loaded Goat” (Season 3)",by:"Internet Archive · public domain"},
  {d:1960,t:"Bonanza",y:"1959–1973",g:"Western",src:"ia",id:"Bonanza-TheSpanishGrant",ep:"“The Spanish Grant” (Season 1)",by:"Internet Archive · public domain"},
  {d:1960,t:"The Dick Van Dyke Show",y:"1961–1966",g:"Sitcom",src:"yt",id:"jNXxWXBShFk",ep:"“That's My Boy??” (S3 E1)",by:"FilmRise Television"},
  {d:1960,t:"The Beverly Hillbillies",y:"1962–1971",g:"Sitcom",src:"ia",id:"Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",ep:"“The Clampetts Strike Oil” (S1 E1)",by:"Internet Archive · public domain"},
+ {d:1960,t:"The Lucy Show",y:"1962–1968",g:"Sitcom",src:"ia",id:"TLS_Lucy_Meets_Tennessee_Ernie_Ford",ep:"“Lucy Meets Tennessee Ernie Ford” (1967)",by:"Internet Archive · public domain"},
+ {d:1960,t:"Petticoat Junction",y:"1963–1970",g:"Sitcom",src:"ia",id:"PetticoatJunction_374",ep:"“Please Buy My Violets” (S1 E6)",by:"Internet Archive · public domain"},
  {d:1960,t:"The Addams Family",y:"1964–1966",g:"Sitcom",src:"yt",id:"HQlB4jSy-3Q",ep:"“The Addams Family Goes to School” (S1 E1)",by:"Amazon MGM Studios"},
- {d:1960,t:"Bewitched",y:"1964–1972",g:"Fantasy sitcom",src:"yt",id:"5I-Y1TzK0Hk",ep:"“It Shouldn't Happen to a Dog” (S1 E3)",by:"Classic TV Rewind (Sony)"},
- {d:1960,t:"I Dream of Jeannie",y:"1965–1970",g:"Fantasy sitcom",src:"yt",id:"GuUzFUWsws4",ep:"“The Americanization of Jeannie” (S1 E8)",by:"Classic TV Rewind (Sony)"},
  {d:1960,t:"The Flying Nun",y:"1967–1970",g:"Sitcom",src:"yt",id:"O_Ep22fnsrE",ep:"Pilot (S1 E1)",by:"Classic TV Rewind (Sony)"},
  {d:1960,t:"The Prisoner",y:"1967–1968",g:"Spy / sci-fi",src:"yt",id:"osNmf_zmSyE",ep:"“Arrival” (Episode 1)",by:"Shout! Studios"},
  // ---------- 1970s ----------
  {d:1970,t:"The Carol Burnett Show",y:"1967–1978",g:"Variety / sketch",src:"yt",id:"BJoquLfQdCM",ep:"Season 8, Episode 10 — with Maggie Smith",by:"The Carol Burnett Show Official"},
- {d:1970,t:"The Partridge Family",y:"1970–1974",g:"Musical sitcom",src:"yt",id:"rpSHMHta2Kg",ep:"“Old Scrapmouth” (S1 E16)",by:"Classic TV Rewind (Sony)"},
- {d:1970,t:"All in the Family",y:"1971–1979",g:"Sitcom",src:"yt",id:"KfPD05CnQ0k",ep:"“Judging Books by Covers” (S1 E5)",by:"The Norman Lear Effect (Sony)"},
+ {d:1970,t:"The Partridge Family",y:"1970–1974",g:"Musical sitcom",src:"yt",id:"xecaD4TDQ4g",ep:"“Me and My Shadow” (S3 E25)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Maude",y:"1972–1978",g:"Sitcom",src:"yt",id:"4Q7rZvJJcJU",ep:"“Maude's Problem” (S1 E1)",by:"The Norman Lear Effect (Sony)"},
  {d:1970,t:"Doctor Who",y:"1963–1989",g:"Sci-fi",src:"yt",id:"Tib9ycP-xzI",ep:"Season 9 (1972), complete — the Third Doctor",by:"Doctor Who: Classic (BBC Studios)"},
- {d:1970,t:"The Jeffersons",y:"1975–1985",g:"Sitcom",src:"yt",id:"P3s5mOW5voc",ep:"“Former Neighbors” (S1 E11)",by:"The Norman Lear Effect (Sony)"},
+ {d:1970,t:"The Dean Martin Celebrity Roasts",y:"1974–1984",g:"Comedy special",src:"yt",id:"zcvuQ9YPzhM",ep:"Muhammad Ali (1976)",by:"Shout! Studios"},
  {d:1970,t:"Barney Miller",y:"1975–1982",g:"Sitcom",src:"yt",id:"7GsARfMYpjE",ep:"“Ramon” (S1 E1)",by:"Classic TV Rewind (Sony)"},
- {d:1970,t:"Starsky & Hutch",y:"1975–1979",g:"Police drama",src:"yt",id:"dejmQukKMIc",ep:"“Savage Sunday” (S1 E1)",by:"Classic TV Rewind (Sony)"},
- {d:1970,t:"Charlie's Angels",y:"1976–1981",g:"Crime drama",src:"yt",id:"IK8qtCRd688",ep:"“Angel Trap” (S1 E13)",by:"Classic TV Rewind (Sony)"},
- {d:1970,t:"Fantasy Island",y:"1977–1984",g:"Drama",src:"yt",id:"f5pYkiNIIiA",ep:"“Best Seller / The Tomb” (S2 E4)",by:"Classic TV Rewind (Sony)"},
- {d:1970,t:"Benson",y:"1979–1986",g:"Sitcom",src:"yt",id:"dVbH3DvqJYo",ep:"“Conflict of Interest” (S1 E5)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Space: 1999",y:"1975–1977",g:"Sci-fi",src:"yt",id:"Y6BXaGEuqxo",ep:"“Breakaway” (S1 E1)",by:"Shout! Studios"},
+ {d:1970,t:"What's Happening!!",y:"1976–1979",g:"Sitcom",src:"yt",id:"5zHgKnGEQgY",ep:"“What's Wrong with Raj?” (S1 E19)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Benson",y:"1979–1986",g:"Sitcom",src:"yt",id:"aq07QVWJMVA",ep:"“One Strike, You're Out” (S1 E13)",by:"Classic TV Rewind (Sony)"},
  // ---------- 1980s ----------
- {d:1980,t:"Diff'rent Strokes",y:"1978–1986",g:"Sitcom",src:"yt",id:"l0XeXz4d1a0",ep:"“The Bus” (S3 E14)",by:"Classic TV Rewind (Sony)"},
  {d:1980,t:"The Facts of Life",y:"1979–1988",g:"Sitcom",src:"yt",id:"tnI6aGh4m1E",ep:"“Who Am I?” (S2 E4)",by:"Classic TV Rewind (Sony)"},
- {d:1980,t:"The Greatest American Hero",y:"1981–1983",g:"Superhero comedy",src:"yt",id:"DIIQ6Xhmo-0",ep:"Pilot (S1 E1, feature length)",by:"FilmRise"},
+ {d:1980,t:"The Greatest American Hero",y:"1981–1983",g:"Superhero comedy",src:"yt",id:"iz43uB1nohM",ep:"Season 1, Episode 4",by:"The Greatest American Hero – Full Episodes"},
+ {d:1980,t:"Silver Spoons",y:"1982–1987",g:"Sitcom",src:"yt",id:"2_XAnn_ugHE",ep:"Pilot (S1 E1)",by:"Classic TV Rewind (Sony)"},
  {d:1980,t:"The Joy of Painting",y:"1983–1994",g:"Instructional",src:"ytl",id:"PLAEQD0ULngi69x_7JbQvSMprLRK_KSVLu",ep:"Season 1, complete — with Bob Ross",by:"Bob Ross (official channel)"},
- {d:1980,t:"Who's the Boss?",y:"1984–1992",g:"Sitcom",src:"yt",id:"XvxXT0yWIMY",ep:"“Briefless Encounter” (S1 E2)",by:"Throwback TV (Sony)"},
+ {d:1980,t:"Hunter",y:"1984–1991",g:"Police drama",src:"yt",id:"vGi4JXIu54w",ep:"“Hunter” (Episode 1)",by:"Shout! Studios"},
  {d:1980,t:"Highway to Heaven",y:"1984–1989",g:"Drama",src:"ytl",id:"PL4B59KBBrmWk4Zy5lzxDzShMN3tw-ZBz_",ep:"Season 1 playlist",by:"Highway to Heaven – Full Episodes (FilmRise)"},
+ {d:1980,t:"227",y:"1985–1990",g:"Sitcom",src:"yt",id:"NqX7z-kLZuw",ep:"“Honesty” (S1 E1)",by:"Classic TV Rewind (Sony)"},
  {d:1980,t:"ALF",y:"1986–1990",g:"Sitcom",src:"yt",id:"N7hfv7nl9vM",ep:"“A.L.F.” (S1 E1)",by:"Shout! Studios"},
+ {d:1980,t:"Degrassi Junior High",y:"1987–1989",g:"Teen drama",src:"yt",id:"WPbzJtYCnLE",ep:"“Kiss Me, Steph” (S1 E1)",by:"Degrassi – The Official Channel"},
  {d:1980,t:"21 Jump Street",y:"1987–1991",g:"Police drama",src:"yt",id:"RcQvkDvx8TE",ep:"Season 1, complete",by:"21 Jump Street – Full Episodes (FilmRise)"},
  {d:1980,t:"Unsolved Mysteries",y:"1987–2002",g:"True crime / mystery",src:"yt",id:"mYJemID1SMk",ep:"Season 1, Episode 10 — with Robert Stack",by:"FilmRise True Crime"},
  // ---------- 1990s ----------
  {d:1990,t:"Mr. Bean",y:"1990–1995",g:"Comedy",src:"yt",id:"MxPvcpUI1cg",ep:"“Mr. Bean” (Episode 1)",by:"Mr Bean (official channel)"},
  {d:1990,t:"Baywatch",y:"1989–2001",g:"Action drama",src:"yt",id:"5A2_22saFVc",ep:"“Tequila Bay” (S3 E3)",by:"Baywatch (official channel)"},
- {d:1990,t:"Mad About You",y:"1992–1999",g:"Sitcom",src:"yt",id:"zaN9P62Hf2I",ep:"“Happy Anniversary” (S1 E22)",by:"Throwback TV (Sony)"},
- {d:1990,t:"The Nanny",y:"1993–1999",g:"Sitcom",src:"yt",id:"bnbWW4VqiRI",ep:"“The Butler, the Husband, the Wife and Her Mother” (S1 E6)",by:"The Nanny (Sony)"},
- {d:1990,t:"Party of Five",y:"1994–2000",g:"Family drama",src:"yt",id:"trMdyXMqgI0",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"},
+ {d:1990,t:"Mystery Science Theater 3000",y:"1988–1999",g:"Comedy",src:"yt",id:"XQgF7vnTG14",ep:"“The Undead” (Season 8, 1997)",by:"MST3K (Shout! Studios)"},
  {d:1990,t:"NewsRadio",y:"1995–1999",g:"Sitcom",src:"yt",id:"AkmdHYSbTS8",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"},
  {d:1990,t:"Goosebumps",y:"1995–1998",g:"Kids' horror anthology",src:"yt",id:"tb32iU1VAmY",ep:"Season 1 marathon",by:"Goosebumps (Scholastic)"},
  {d:1990,t:"Forensic Files",y:"1996–2011",g:"True crime",src:"yt",id:"ctYrLDhEaxI",ep:"“The Disappearance of Helle Crafts” (S1 E1)",by:"FilmRise True Crime"},
  {d:1990,t:"Dawson's Creek",y:"1998–2003",g:"Teen drama",src:"yt",id:"g6KVHLIDmeA",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"}
 ];
 
+// "more" entries: a plain name links to where it streams; [name, YouTube id] is a free official
+// full episode whose owner has turned off embedding, so it opens on YouTube instead.
 const DECADES = [
  {d:1960,c:"var(--c60)",blurb:"Westerns, witches and the golden age of the sitcom.",
-  more:["The Twilight Zone","Star Trek","Gilligan's Island","Get Smart","Batman","The Munsters","Green Acres","Mission: Impossible","Gunsmoke","Hogan's Heroes"]},
+  more:[["Bewitched","5I-Y1TzK0Hk"],["I Dream of Jeannie","GuUzFUWsws4"],"The Twilight Zone","Star Trek","Gilligan's Island","Get Smart","Batman","The Munsters","Green Acres","Mission: Impossible","Gunsmoke","Hogan's Heroes"]},
  {d:1970,c:"var(--c70)",blurb:"Norman Lear, cop shows and Saturday-night variety.",
-  more:["M*A*S*H","Happy Days","The Brady Bunch","The Mary Tyler Moore Show","Sanford and Son","Good Times","Three's Company","Little House on the Prairie","Columbo","Taxi","Laverne & Shirley","The Waltons"]},
+  more:[["All in the Family","KfPD05CnQ0k"],["The Jeffersons","P3s5mOW5voc"],["Starsky & Hutch","dejmQukKMIc"],["Charlie's Angels","IK8qtCRd688"],["Fantasy Island","f5pYkiNIIiA"],"M*A*S*H","Happy Days","The Brady Bunch","The Mary Tyler Moore Show","Sanford and Son","Good Times","Three's Company","Little House on the Prairie","Columbo","Taxi","Laverne & Shirley","The Waltons"]},
  {d:1980,c:"var(--c80)",blurb:"Family sitcoms, action hours and happy little trees.",
-  more:["Cheers","The Cosby Show","Family Ties","The Golden Girls","Dallas","Magnum, P.I.","The A-Team","Knight Rider","Miami Vice","Hill Street Blues","Married... with Children","Full House"]},
+  more:[["Diff'rent Strokes","l0XeXz4d1a0"],["Who's the Boss?","XvxXT0yWIMY"],"Cheers","The Cosby Show","Family Ties","The Golden Girls","Dallas","Magnum, P.I.","The A-Team","Knight Rider","Miami Vice","Hill Street Blues","Married... with Children","Full House"]},
  {d:1990,c:"var(--c90)",blurb:"Must-see TV, teen drama and true crime.",
-  more:["Seinfeld","Friends","The Simpsons","ER","The X-Files","Frasier","Home Improvement","The Fresh Prince of Bel-Air","Beverly Hills, 90210","Roseanne","Law & Order","Buffy the Vampire Slayer"]}
+  more:[["Mad About You","zaN9P62Hf2I"],["The Nanny","bnbWW4VqiRI"],["Party of Five","trMdyXMqgI0"],"Seinfeld","Friends","The Simpsons","ER","The X-Files","Frasier","Home Improvement","The Fresh Prince of Bel-Air","Beverly Hills, 90210","Roseanne","Law & Order","Buffy the Vampire Slayer"]}
 ];
 
 const $ = s => document.querySelector(s);
@@ -219,8 +222,10 @@ function render(){
       </div>
       <div class="more">
         <h4>More hits of the ${dec.d}s</h4>
-        <p>No free, officially posted full episode to embed for these. Each link shows where the series is streaming.</p>
-        <div class="chips">${dec.more.map(m=>`<a href="https://www.justwatch.com/us/search?q=${enc(m)}" target="_blank" rel="noopener">${esc(m)}</a>`).join("")}</div>
+        <p>These can't be played on this page. <b>▶</b> opens a free official full episode on YouTube; the rest show where the series is streaming.</p>
+        <div class="chips">${dec.more.map(m=>Array.isArray(m)
+          ? `<a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener"><b>▶</b> ${esc(m[0])}</a>`
+          : `<a href="https://www.justwatch.com/us/search?q=${enc(m)}" target="_blank" rel="noopener">${esc(m)}</a>`).join("")}</div>
       </div>
     </section>`;
   }).join("");
