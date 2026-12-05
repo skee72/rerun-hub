@@ -62,9 +62,10 @@ section.decade{padding:28px 0 8px}
 .more h4{margin:0 0 4px;font-size:14px}
 .more p{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{font-size:13px;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-.chips a:hover{border-color:var(--dc)}
-.chips a b{color:var(--dc)}
+.chips .chip{font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.chips .chip:hover{border-color:var(--dc)}
+.chips .chip b{color:var(--dc)}
+.noclip{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);font-size:15px}
 .empty{color:var(--muted);padding:30px 0;text-align:center;display:none}
 
 /* player */
@@ -113,7 +114,7 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px soli
       <p id="me"></p>
       <div class="row">
         <a class="btn pri" id="mo" target="_blank" rel="noopener"></a>
-        <a class="btn" id="mm" target="_blank" rel="noopener">More episodes</a>
+        <a class="btn" id="mm" target="_blank" rel="noopener"></a>
         <button class="btn x" id="mx">Close</button>
       </div>
     </div>
@@ -166,17 +167,16 @@ const SHOWS = [
  {d:1990,t:"Dawson's Creek",y:"1998–2003",g:"Teen drama",src:"yt",id:"g6KVHLIDmeA",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"}
 ];
 
-// "more" entries: a plain name links to where it streams; [name, YouTube id] is a free official
-// full episode whose owner has turned off embedding, so it opens on YouTube instead.
+// "more" entries: clip = official clip that plays here; full = free official full episode on YouTube (embedding turned off by its owner).
 const DECADES = [
  {d:1960,c:"var(--c60)",blurb:"Westerns, witches and the golden age of the sitcom.",
-  more:[["Bewitched","5I-Y1TzK0Hk"],["I Dream of Jeannie","GuUzFUWsws4"],"The Twilight Zone","Star Trek","Gilligan's Island","Get Smart","Batman","The Munsters","Green Acres","Mission: Impossible","Gunsmoke","Hogan's Heroes"]},
+  more:[{"t": "Bewitched", "clip": "_9-Pk-EcqOI", "full": "5I-Y1TzK0Hk"},{"t": "I Dream of Jeannie", "clip": "0i_nHeZi9oY", "full": "GuUzFUWsws4"},{"t": "The Twilight Zone", "clip": "msKubf4fE8E"},{"t": "Star Trek", "clip": "ta_cFhCbXdw"},{"t": "Gilligan's Island", "clip": "jcBlSH_oB1Y"},{"t": "Get Smart"},{"t": "Batman", "clip": "BTGAXBeYDcM"},{"t": "The Munsters", "clip": "0L4CNCRo1hM"},{"t": "Green Acres", "clip": "2gzTRwnFmFM"},{"t": "Mission: Impossible"},{"t": "Gunsmoke"},{"t": "Hogan's Heroes"}]},
  {d:1970,c:"var(--c70)",blurb:"Norman Lear, cop shows and Saturday-night variety.",
-  more:[["All in the Family","KfPD05CnQ0k"],["The Jeffersons","P3s5mOW5voc"],["Starsky & Hutch","dejmQukKMIc"],["Charlie's Angels","IK8qtCRd688"],["Fantasy Island","f5pYkiNIIiA"],"M*A*S*H","Happy Days","The Brady Bunch","The Mary Tyler Moore Show","Sanford and Son","Good Times","Three's Company","Little House on the Prairie","Columbo","Taxi","Laverne & Shirley","The Waltons"]},
+  more:[{"t": "All in the Family", "clip": "I5FbW_AXd-s", "full": "KfPD05CnQ0k"},{"t": "The Jeffersons", "clip": "oQPokCpMWxg", "full": "P3s5mOW5voc"},{"t": "Starsky & Hutch", "full": "dejmQukKMIc"},{"t": "Charlie's Angels", "clip": "hqPo8xyGiOk", "full": "IK8qtCRd688"},{"t": "Fantasy Island", "clip": "3LK4e-Jq6bs", "full": "f5pYkiNIIiA"},{"t": "M*A*S*H"},{"t": "Happy Days"},{"t": "The Brady Bunch"},{"t": "The Mary Tyler Moore Show"},{"t": "Sanford and Son", "clip": "0ppXVtCoA_E"},{"t": "Good Times", "clip": "jvS24LXaMjo"},{"t": "Three's Company", "clip": "c9WfZYMmRus"},{"t": "Little House on the Prairie"},{"t": "Columbo", "clip": "ywQfhsKzvO0"},{"t": "Taxi", "clip": "Yt_p15C_lBM"},{"t": "Laverne & Shirley"},{"t": "The Waltons"}]},
  {d:1980,c:"var(--c80)",blurb:"Family sitcoms, action hours and happy little trees.",
-  more:[["Diff'rent Strokes","l0XeXz4d1a0"],["Who's the Boss?","XvxXT0yWIMY"],"Cheers","The Cosby Show","Family Ties","The Golden Girls","Dallas","Magnum, P.I.","The A-Team","Knight Rider","Miami Vice","Hill Street Blues","Married... with Children","Full House"]},
+  more:[{"t": "Diff'rent Strokes", "clip": "NCvgoKnNAAo", "full": "l0XeXz4d1a0"},{"t": "Who's the Boss?", "clip": "4Lzex2YJwes", "full": "XvxXT0yWIMY"},{"t": "Cheers", "clip": "VXED2AVlbR0"},{"t": "The Cosby Show"},{"t": "Family Ties", "clip": "oTjn9iFnn9Q"},{"t": "The Golden Girls", "clip": "Ms1uYc28pD4"},{"t": "Dallas"},{"t": "Magnum, P.I.", "clip": "stXvMZ1JJAo"},{"t": "The A-Team", "clip": "UAO2JBjRRBk"},{"t": "Knight Rider", "clip": "fEb4VOFAOJ4"},{"t": "Miami Vice", "clip": "-aMCzRj3Syg"},{"t": "Hill Street Blues"},{"t": "Married... with Children", "clip": "5XNp5xJkOKg"},{"t": "Full House", "clip": "Lh3zV7JOwZU"}]},
  {d:1990,c:"var(--c90)",blurb:"Must-see TV, teen drama and true crime.",
-  more:[["Mad About You","zaN9P62Hf2I"],["The Nanny","bnbWW4VqiRI"],["Party of Five","trMdyXMqgI0"],"Seinfeld","Friends","The Simpsons","ER","The X-Files","Frasier","Home Improvement","The Fresh Prince of Bel-Air","Beverly Hills, 90210","Roseanne","Law & Order","Buffy the Vampire Slayer"]}
+  more:[{"t": "Mad About You", "clip": "0u4sBQr81pk", "full": "zaN9P62Hf2I"},{"t": "The Nanny", "clip": "igt-DJWHg28", "full": "bnbWW4VqiRI"},{"t": "Party of Five", "clip": "MyVsMeSXOjc", "full": "trMdyXMqgI0"},{"t": "Seinfeld", "clip": "ggLvk7547_w"},{"t": "Friends", "clip": "221F55VPp2M"},{"t": "The Simpsons"},{"t": "ER", "clip": "zdY_LS__eq0"},{"t": "The X-Files", "clip": "uV9ZDF09pkY"},{"t": "Frasier", "clip": "rxKpE-nNqvs"},{"t": "Home Improvement", "clip": "zP3WPm3ERns"},{"t": "The Fresh Prince of Bel-Air"},{"t": "Beverly Hills, 90210", "clip": "E1SG1har_nM"},{"t": "Roseanne", "clip": "wievc5X5gb0"},{"t": "Law & Order", "clip": "vkRbyy24XRg"},{"t": "Buffy the Vampire Slayer", "clip": "V-daIHTY4NQ"}]}
 ];
 
 const $ = s => document.querySelector(s);
@@ -222,10 +222,8 @@ function render(){
       </div>
       <div class="more">
         <h4>More hits of the ${dec.d}s</h4>
-        <p>These can't be played on this page. <b>▶</b> opens a free official full episode on YouTube; the rest show where the series is streaming.</p>
-        <div class="chips">${dec.more.map(m=>Array.isArray(m)
-          ? `<a href="https://www.youtube.com/watch?v=${m[1]}" target="_blank" rel="noopener"><b>▶</b> ${esc(m[0])}</a>`
-          : `<a href="https://www.justwatch.com/us/search?q=${enc(m)}" target="_blank" rel="noopener">${esc(m)}</a>`).join("")}</div>
+        <p>Full episodes of these aren't free to play here. Tap a show for an official clip and where to watch the series.</p>
+        <div class="chips">${dec.more.map((m,i)=>`<button class="chip" data-d="${dec.d}" data-m="${i}">${m.clip?"<b>▶</b> ":""}${esc(m.t)}</button>`).join("")}</div>
       </div>
     </section>`;
   }).join("");
@@ -259,24 +257,44 @@ function setDecade(k, push){
 // ----- player -----
 const modal = $("#modal"), screen = $("#screen");
 let lastFocus = null;
-function openShow(i){
-  const s = SHOWS[i]; if(!s) return;
+function showModal(o){
   lastFocus = document.activeElement;
-  $("#mt").textContent = s.t+" ("+s.y+")";
-  $("#me").textContent = s.ep+" · via "+s.by;
-  const mo = $("#mo"); mo.href = pageUrl(s); mo.textContent = s.src==="ia" ? "Open on Internet Archive" : "Open on YouTube";
-  $("#mm").href = moreUrl(s);
+  $("#mt").textContent = o.title;
+  $("#me").textContent = o.sub;
+  const mo = $("#mo"), mm = $("#mm");
+  mo.href = o.b1[1]; mo.textContent = o.b1[0];
+  if(o.b2){ mm.style.display = ""; mm.href = o.b2[1]; mm.textContent = o.b2[0]; } else mm.style.display = "none";
   screen.innerHTML = "";
-  const f = document.createElement("iframe");
-  f.src = embedUrl(s);
-  f.title = s.t+" — "+s.ep;
-  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  f.allowFullscreen = true;
-  f.referrerPolicy = "strict-origin-when-cross-origin";
-  screen.appendChild(f);
+  if(o.embed){
+    const f = document.createElement("iframe");
+    f.src = o.embed;
+    f.title = o.title;
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    screen.appendChild(f);
+  } else {
+    const p = document.createElement("div"); p.className = "noclip";
+    p.textContent = "No official video of this show is free to play here. Use the button below to see where it's streaming.";
+    screen.appendChild(p);
+  }
   modal.classList.add("on");
   document.body.style.overflow = "hidden";
   $("#mx").focus();
+}
+function openShow(i){
+  const s = SHOWS[i]; if(!s) return;
+  showModal({title:s.t+" ("+s.y+")", sub:s.ep+" · via "+s.by, embed:embedUrl(s),
+    b1:[s.src==="ia" ? "Open on Internet Archive" : "Open on YouTube", pageUrl(s)],
+    b2:["More episodes", moreUrl(s)]});
+}
+function openMore(d, i){
+  const dec = DECADES.find(x=>x.d===d); const m = dec && dec.more[i]; if(!m) return;
+  const jw = "https://www.justwatch.com/us/search?q="+enc(m.t);
+  showModal({title:m.t, sub:m.clip ? "Official clip · full episodes aren't free to play here" : "A hit of the "+d+"s",
+    embed:m.clip ? "https://www.youtube.com/embed/"+m.clip+"?autoplay=1&rel=0" : "",
+    b1:["Where to watch", jw],
+    b2:m.full ? ["Full episode on YouTube", "https://www.youtube.com/watch?v="+m.full] : null});
 }
 function closeShow(){
   modal.classList.remove("on");
@@ -288,7 +306,7 @@ function closeShow(){
 // ----- events -----
 render();
 tabs.addEventListener("click", e=>{ const t = e.target.closest(".tab"); if(t){ setDecade(t.dataset.k, true); window.scrollTo({top:0}); }});
-main.addEventListener("click", e=>{ const c = e.target.closest(".card"); if(c) openShow(+c.dataset.i); });
+main.addEventListener("click", e=>{ const c = e.target.closest(".card"); if(c) return openShow(+c.dataset.i); const m = e.target.closest(".chip"); if(m) openMore(+m.dataset.d, +m.dataset.m); });
 $("#q").addEventListener("input", apply);
 $("#mx").addEventListener("click", closeShow);
 modal.addEventListener("click", e=>{ if(e.target===modal) closeShow(); });
