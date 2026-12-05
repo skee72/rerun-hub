@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rerun Hub — Classic TV by Decade, 1960s–1990s</title>
-<meta name="description" content="Rerun Hub: popular TV shows of the 1960s, 70s, 80s and 90s, sorted by decade. Pick a show and watch an episode right on the page, free.">
+<title>Rerun Hub — Classic TV by Decade, 1950s–1990s</title>
+<meta name="description" content="Rerun Hub: popular TV shows of the 1950s, 60s, 70s, 80s and 90s, sorted by decade. Pick a show and watch an episode right on the page, free.">
 <meta name="theme-color" content="#14121a">
 <link rel="canonical" href="https://rerunhub.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rerun Hub">
 <meta property="og:title" content="Rerun Hub — Classic TV by Decade">
-<meta property="og:description" content="The shows you grew up on, 1960s–1990s. Pick one and watch an episode right on the page.">
+<meta property="og:description" content="The shows you grew up on, 1950s–1990s. Pick one and watch an episode right on the page.">
 <meta property="og:url" content="https://rerunhub.com/">
 <meta property="og:image" content="https://rerunhub.com/og.png">
 <meta property="og:image:width" content="1280">
@@ -24,7 +24,7 @@
 :root{
   --bg:#14121a; --panel:#1e1b27; --panel2:#272333; --line:#3a3548;
   --text:#f4efe6; --muted:#a9a2b8; --accent:#f2b134;
-  --c60:#f2b134; --c70:#e8743b; --c80:#e0489b; --c90:#2fc4b2;
+  --c50:#8fa8ff; --c60:#f2b134; --c70:#e8743b; --c80:#e0489b; --c90:#2fc4b2;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -110,8 +110,8 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px soli
 
 <header class="wrap">
   <div class="brand"><h1>RERUN <span>HUB</span></h1></div>
-  <p class="tag">Popular television from the 1960s through the 1990s, sorted by decade. Pick a show and watch an episode right here.</p>
-  <div class="bars" aria-hidden="true"><i style="background:var(--c60)"></i><i style="background:var(--c70)"></i><i style="background:var(--c80)"></i><i style="background:var(--c90)"></i></div>
+  <p class="tag">Popular television from the 1950s through the 1990s, sorted by decade. Pick a show and watch an episode right here.</p>
+  <div class="bars" aria-hidden="true"><i style="background:var(--c50)"></i><i style="background:var(--c60)"></i><i style="background:var(--c70)"></i><i style="background:var(--c80)"></i><i style="background:var(--c90)"></i></div>
   <div class="notice" id="notice"><strong>Videos won't play from a saved file.</strong> YouTube only allows embedded playback on a hosted web page (https). Upload this file to any web host and the players will work. The “Open on…” buttons work everywhere.</div>
 </header>
 
@@ -147,9 +147,26 @@ footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px soli
 <script>
 // src: yt = YouTube video, ytl = YouTube playlist, ia = Internet Archive item
 const SHOWS = [
+ // ---------- 1950s ----------
+ {d:1950,t:"I Love Lucy",y:"1951–1957",g:"Sitcom",src:"yt",id:"z1PcxSSH4VM",ep:"45 minutes of classic comedy — official compilation",by:"Paramount Plus",clip:1},
+ {d:1950,t:"The Honeymooners",y:"1955–1956",g:"Sitcom",src:"yt",id:"svryhWKj9xs",ep:"“Santa & the Bookies” (Lost Episodes, 1953)",by:"Clown Jewels"},
+ {d:1950,t:"Dragnet",y:"1951–1959",g:"Police Drama",src:"ia",id:"DragnetTheBigActor",ep:"“The Big Actor”",by:"Internet Archive"},
+ {d:1950,t:"The Lone Ranger",y:"1949–1957",g:"Western",src:"ia",id:"enter_the_lone_ranger",ep:"“Enter the Lone Ranger” — the origin story",by:"Internet Archive"},
+ {d:1950,t:"Gunsmoke",y:"1955–1975",g:"Western",src:"yt",id:"NpACQRLcnus",ep:"“A Lonely Spinster Plots Against Matt Dillon” — official clip",by:"Gunsmoke",clip:1,full:"iU_SQpnodx4",fullLabel:"Full episode free on YouTube"},
+ {d:1950,t:"Leave It to Beaver",y:"1957–1963",g:"Sitcom",src:"yt",id:"3eApkdUc7Ao",ep:"“Beaver's Ice Skates”",by:"Peacock"},
+ {d:1950,t:"Father Knows Best",y:"1954–1960",g:"Sitcom",src:"yt",id:"sXVEWmxkmbQ",ep:"“Bud Takes Up the Dance” (S1 E1)",by:"Shout! Studios"},
+ {d:1950,t:"The Adventures of Ozzie and Harriet",y:"1952–1966",g:"Sitcom",src:"ia",id:"OzzieNelsonInLaws",ep:"“David's Almost In-Laws”",by:"Internet Archive"},
+ {d:1950,t:"The Jack Benny Program",y:"1950–1965",g:"Comedy",src:"ia",id:"TheJackBennyProgramSeason4Episode3HumphreyBogartGuest-Aired",ep:"Season 4, Episode 3 — with guest Humphrey Bogart",by:"Internet Archive"},
+ {d:1950,t:"The George Burns and Gracie Allen Show",y:"1950–1958",g:"Sitcom",src:"ia",id:"georgeburnsandgracieallen",ep:"Full episode",by:"Internet Archive"},
+ {d:1950,t:"You Bet Your Life",y:"1950–1961",g:"Game Show",src:"ia",id:"You_Bet_Your_Life_Groucho",ep:"Full episode with Groucho Marx",by:"Internet Archive"},
+ {d:1950,t:"Alfred Hitchcock Presents",y:"1955–1962",g:"Suspense Anthology",src:"ia",id:"AlfredHitchcockPresentsTheSorcerersApprentice",ep:"“The Sorcerer's Apprentice”",by:"Internet Archive"},
+ {d:1950,t:"Perry Mason",y:"1957–1966",g:"Legal Drama",src:"yt",id:"OF8Bda36MGk",ep:"How Perry Mason invented the courtroom procedural — official clip",by:"Paramount Plus",clip:1,full:"9txPveIG02U",fullLabel:"Full episode free on YouTube"},
+ {d:1950,t:"Lassie",y:"1954–1973",g:"Family Adventure",src:"ia",id:"lassie-thetrial",ep:"“The Trial”",by:"Internet Archive"},
+ {d:1950,t:"Adventures of Superman",y:"1952–1958",g:"Superhero",src:"ia",id:"AdventuresOfSupermanStampDayForSchoolChildren",ep:"“Stamp Day for Superman” (1954 special)",by:"Internet Archive"},
  // ---------- 1960s ----------
  {d:1960,t:"The Rifleman",y:"1958–1963",g:"Western",src:"yt",id:"LRpEpIGpxrE",ep:"“The Sharpshooter” (S1 E1)",by:"The Rifleman – Full Episodes"},
  {d:1960,t:"The Twilight Zone",y:"1959–1964",g:"Sci-Fi Anthology",src:"yt",id:"p1E7kPOMwHk",ep:"Top 8 best plot twists — 30-minute official compilation",by:"Paramount Plus",clip:1,full:"yMZknQnzI9M",fullLabel:"Full pilot free on YouTube"},
+ {d:1960,t:"Car 54, Where Are You?",y:"1961–1963",g:"Sitcom",src:"yt",id:"6nVrEw2OkXU",ep:"“Who's for Swordfish?” (S1 E1)",by:"Shout! Studios"},
  {d:1960,t:"The Andy Griffith Show",y:"1960–1968",g:"Sitcom",src:"ia",id:"Andy_Griffith_The_Loaded_Goat",ep:"“The Loaded Goat” (Season 3)",by:"Internet Archive · public domain"},
  {d:1960,t:"Bonanza",y:"1959–1973",g:"Western",src:"ia",id:"Bonanza-TheSpanishGrant",ep:"“The Spanish Grant” (Season 1)",by:"Internet Archive · public domain"},
  {d:1960,t:"The Dick Van Dyke Show",y:"1961–1966",g:"Sitcom",src:"yt",id:"jNXxWXBShFk",ep:"“That's My Boy??” (S3 E1)",by:"FilmRise Television"},
@@ -207,8 +224,9 @@ const SHOWS = [
 
 // "more" entries: clip = official clip that plays here; full = free official full episode on YouTube (embedding turned off by its owner).
 const DECADES = [
+ {d:1950,c:"var(--c50)",blurb:"Live comedy, lawmen and the birth of the sitcom.",more:[]},
  {d:1960,c:"var(--c60)",blurb:"Westerns, witches and the golden age of the sitcom.",
-  more:[{"t": "Bewitched", "clip": "_9-Pk-EcqOI", "full": "5I-Y1TzK0Hk"},{"t": "Star Trek", "clip": "ta_cFhCbXdw"},{"t": "Gilligan's Island", "clip": "jcBlSH_oB1Y"},{"t": "Get Smart", "clip": "_dyRT8g1y9c"},{"t": "Batman", "clip": "BTGAXBeYDcM"},{"t": "The Munsters", "clip": "0L4CNCRo1hM"},{"t": "Green Acres", "clip": "2gzTRwnFmFM"},{"t": "Mission: Impossible"},{"t": "Gunsmoke"},{"t": "Hogan's Heroes"}]},
+  more:[{"t": "Bewitched", "clip": "_9-Pk-EcqOI", "full": "5I-Y1TzK0Hk"},{"t": "Star Trek", "clip": "ta_cFhCbXdw"},{"t": "Gilligan's Island", "clip": "jcBlSH_oB1Y"},{"t": "Get Smart", "clip": "_dyRT8g1y9c"},{"t": "Batman", "clip": "BTGAXBeYDcM"},{"t": "The Munsters", "clip": "0L4CNCRo1hM"},{"t": "Green Acres", "clip": "2gzTRwnFmFM"},{"t": "Mission: Impossible"},{"t": "Hogan's Heroes"}]},
  {d:1970,c:"var(--c70)",blurb:"Norman Lear, cop shows and Saturday-night variety.",
   more:[{"t": "All in the Family", "clip": "I5FbW_AXd-s", "full": "KfPD05CnQ0k"},{"t": "The Jeffersons", "clip": "oQPokCpMWxg", "full": "P3s5mOW5voc"},{"t": "Starsky & Hutch", "clip": "Ux_-aiY0B78", "full": "dejmQukKMIc"},{"t": "Charlie's Angels", "clip": "hqPo8xyGiOk", "full": "IK8qtCRd688"},{"t": "M*A*S*H"},{"t": "Happy Days", "clip": "SKdz1V71LNo"},{"t": "The Brady Bunch", "clip": "ICVXf8Vznec"},{"t": "The Mary Tyler Moore Show"},{"t": "Sanford and Son", "clip": "0ppXVtCoA_E"},{"t": "Good Times", "clip": "jvS24LXaMjo"},{"t": "Three's Company", "clip": "c9WfZYMmRus"},{"t": "Little House on the Prairie", "clip": "ZA9-HYUgIPc"},{"t": "Columbo", "clip": "ywQfhsKzvO0"},{"t": "Taxi", "clip": "Yt_p15C_lBM"},{"t": "Laverne & Shirley"},{"t": "The Waltons"}]},
  {d:1980,c:"var(--c80)",blurb:"Family sitcoms, action hours and happy little trees.",
@@ -266,7 +284,7 @@ function render(){
           <span class="ep">${esc(s.ep)}</span>
         </button>`).join("")}
       </div>
-      <div class="more">
+      <div class="more"${dec.more.length?"":" hidden"}>
         <h4>More hits of the ${dec.d}s</h4>
         <p>Tap a show to watch an official clip right here, and see where to stream the full series.</p>
         <div class="chips">${dec.more.map((m,i)=>`<button class="chip" data-d="${dec.d}" data-m="${i}">${m.clip?"<b>▶</b> ":""}${esc(m.t)}</button>`).join("")}</div>
@@ -286,7 +304,7 @@ function apply(){
       c.style.display = ok ? "" : "none";
       if(ok) n++;
     });
-    sec.querySelector(".more").style.display = q ? "none" : "";
+    sec.querySelector(".more").style.display = (q || sec.querySelector(".more").hidden) ? "none" : "";
     sec.style.display = (inDecade && (n>0 || !q)) ? "" : "none";
     if(inDecade) shown += n;
   });
