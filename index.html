@@ -192,6 +192,8 @@ const DECADES = [
 const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const enc = encodeURIComponent;
+// search ignores case, punctuation and curly vs straight apostrophes
+const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]+/g, "").replace(/\s+/g, " ").trim();
 
 function embedUrl(s){
   if(s.src==="ia")  return "https://archive.org/embed/"+s.id+"?autoplay=1";
@@ -223,7 +225,7 @@ function render(){
     return `<section class="decade" id="sec-${dec.d}" data-k="${dec.d}s" style="--dc:${dec.c}">
       <div class="dhead"><h2>The ${dec.d}s</h2><p>${esc(dec.blurb)} · <span class="count">${list.length}</span> shows to watch</p></div>
       <div class="grid">${list.map(({s,i})=>`
-        <button class="card" data-i="${i}" data-s="${esc((s.t+" "+s.g+" "+s.ep+" "+s.y).toLowerCase())}">
+        <button class="card" data-i="${i}" data-s="${esc(norm(s.t+" "+s.g+" "+s.ep+" "+s.y))}">
           <span class="genre">${esc(s.g)}</span>
           <span class="top"><h3>${esc(s.t)}</h3><span class="yrs">${esc(s.y)}</span></span>
           <span class="ep">${esc(s.ep)}</span>
@@ -240,7 +242,7 @@ function render(){
 }
 
 function apply(){
-  const q = $("#q").value.trim().toLowerCase();
+  const q = norm($("#q").value);
   let shown = 0;
   document.querySelectorAll("section.decade").forEach(sec=>{
     const inDecade = current==="all" || sec.dataset.k===current;
