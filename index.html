@@ -224,7 +224,7 @@ function render(){
       </div>
       <div class="more">
         <h4>More hits of the ${dec.d}s</h4>
-        <p>Full episodes of these aren't free to play here. Tap a show for an official clip and where to watch the series.</p>
+        <p>Tap a show to watch an official clip right here, and see where to stream the full series.</p>
         <div class="chips">${dec.more.map((m,i)=>`<button class="chip" data-d="${dec.d}" data-m="${i}">${m.clip?"<b>▶</b> ":""}${esc(m.t)}</button>`).join("")}</div>
       </div>
     </section>`;
@@ -277,7 +277,7 @@ function showModal(o){
     screen.appendChild(f);
   } else {
     const p = document.createElement("div"); p.className = "noclip";
-    p.textContent = "No official video of this show is free to play here. Use the button below to see where it's streaming.";
+    p.textContent = "No official clip for this one yet. Tap Where to watch to find the series.";
     screen.appendChild(p);
   }
   modal.classList.add("on");
@@ -293,7 +293,7 @@ function openShow(i){
 function openMore(d, i){
   const dec = DECADES.find(x=>x.d===d); const m = dec && dec.more[i]; if(!m) return;
   const jw = "https://www.justwatch.com/us/search?q="+enc(m.t);
-  showModal({title:m.t, sub:m.clip ? "Official clip · full episodes aren't free to play here" : "A hit of the "+d+"s",
+  showModal({title:m.t, sub:m.clip ? "Official clip · tap Where to watch for full episodes" : "A hit of the "+d+"s",
     embed:m.clip ? "https://www.youtube.com/embed/"+m.clip+"?autoplay=1&rel=0" : "",
     b1:["Where to watch", jw],
     b2:m.full ? ["Full episode on YouTube", "https://www.youtube.com/watch?v="+m.full] : null});
