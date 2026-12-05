@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rerun — Classic TV by Decade, 1960s–1990s</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14121a; --panel:#1e1b27; --panel2:#272333; --line:#3a3548;
+  --text:#f4efe6; --muted:#a9a2b8; --accent:#f2b134;
+  --c60:#f2b134; --c70:#e8743b; --c80:#e0489b; --c90:#2fc4b2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* header */
+header{padding:28px 0 12px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand h1{font:400 clamp(34px,8vw,56px)/1 Righteous,Inter,sans-serif;margin:0;letter-spacing:1px}
+.brand h1 span{color:var(--accent)}
+.tag{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.bars{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:18px}
+.bars i{flex:1}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:5;background:rgba(20,18,26,.94);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:600;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--tc,var(--accent));border-color:transparent;color:#17141d}
+.search{margin-top:10px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--text);font:inherit}
+.search::placeholder{color:var(--muted)}
+.search:focus,.tab:focus-visible,.card:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* notice */
+.notice{display:none;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#3b2a12;border:1px solid #7a5a1c;color:#ffe2a8;font-size:14px}
+.notice.on{display:block}
+
+/* decade sections */
+section.decade{padding:28px 0 8px}
+.dhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-left:6px solid var(--dc);padding-left:12px}
+.dhead h2{font:400 clamp(28px,6vw,40px)/1.1 Righteous,Inter,sans-serif;margin:0;color:var(--dc)}
+.dhead p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--dc)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.card h3{margin:0;font-size:17px;line-height:1.25}
+.yrs{flex:0 0 auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.genre{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dc)}
+.ep{font-size:14px;color:var(--muted);flex:1}
+.play{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-top:4px}
+.play b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--dc);color:#17141d;font-size:12px}
+.more{margin-top:18px;padding:14px;border:1px dashed var(--line);border-radius:14px}
+.more h4{margin:0 0 4px;font-size:14px}
+.more p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{font-size:13px;text-decoration:none;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.chips a:hover{border-color:var(--dc)}
+.empty{color:var(--muted);padding:30px 0;text-align:center;display:none}
+
+/* player */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(8,7,11,.88);display:none;align-items:center;justify-content:center;padding:12px}
+.modal.on{display:flex}
+.tv{width:min(960px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-height:100%;display:flex;flex-direction:column}
+.screen{position:relative;aspect-ratio:16/9;background:#000}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.info{padding:14px 16px 16px;overflow:auto}
+.info h3{margin:0;font-size:19px}
+.info p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none}
+.btn.pri{background:var(--accent);color:#17141d;border-color:transparent}
+footer{color:var(--muted);font-size:13px;padding:30px 0 50px;border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand"><h1>RE<span>RUN</span></h1></div>
+  <p class="tag">Popular television from the 1960s through the 1990s, sorted by decade. Pick a show and watch an episode right here.</p>
+  <div class="bars" aria-hidden="true"><i style="background:var(--c60)"></i><i style="background:var(--c70)"></i><i style="background:var(--c80)"></i><i style="background:var(--c90)"></i></div>
+  <div class="notice" id="notice"><strong>Videos won't play from a saved file.</strong> YouTube only allows embedded playback on a hosted web page (https). Upload this file to any web host and the players will work. The “Open on…” buttons work everywhere.</div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <input class="search" id="q" type="search" placeholder="Search shows, genres, episodes…" aria-label="Search shows">
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+<div class="wrap"><p class="empty" id="empty">No shows match that search.</p></div>
+
+<footer class="wrap">
+  Episodes are embedded from the rights holders' official YouTube channels (Sony's Classic TV Rewind, Throwback TV and The Norman Lear Effect, FilmRise, Shout! Studios, Amazon MGM Studios, BBC Studios and others) and from public-domain uploads on the Internet Archive. Nothing is hosted here. If a rights holder removes a video or turns off embedding, use the “Open on…” button or “More episodes”.
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="tv">
+    <div class="screen" id="screen"></div>
+    <div class="info">
+      <h3 id="mt"></h3>
+      <p id="me"></p>
+      <div class="row">
+        <a class="btn pri" id="mo" target="_blank" rel="noopener"></a>
+        <a class="btn" id="mm" target="_blank" rel="noopener">More episodes</a>
+        <button class="btn x" id="mx">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// src: yt = YouTube video, ytl = YouTube playlist, ia = Internet Archive item
+const SHOWS = [
+ // ---------- 1960s ----------
+ {d:1960,t:"The Andy Griffith Show",y:"1960–1968",g:"Sitcom",src:"ia",id:"Andy_Griffith_The_Loaded_Goat",ep:"“The Loaded Goat” (Season 3)",by:"Internet Archive · public domain"},
+ {d:1960,t:"Bonanza",y:"1959–1973",g:"Western",src:"ia",id:"Bonanza-TheSpanishGrant",ep:"“The Spanish Grant” (Season 1)",by:"Internet Archive · public domain"},
+ {d:1960,t:"The Dick Van Dyke Show",y:"1961–1966",g:"Sitcom",src:"yt",id:"jNXxWXBShFk",ep:"“That's My Boy??” (S3 E1)",by:"FilmRise Television"},
+ {d:1960,t:"The Beverly Hillbillies",y:"1962–1971",g:"Sitcom",src:"ia",id:"Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",ep:"“The Clampetts Strike Oil” (S1 E1)",by:"Internet Archive · public domain"},
+ {d:1960,t:"The Addams Family",y:"1964–1966",g:"Sitcom",src:"yt",id:"HQlB4jSy-3Q",ep:"“The Addams Family Goes to School” (S1 E1)",by:"Amazon MGM Studios"},
+ {d:1960,t:"Bewitched",y:"1964–1972",g:"Fantasy sitcom",src:"yt",id:"5I-Y1TzK0Hk",ep:"“It Shouldn't Happen to a Dog” (S1 E3)",by:"Classic TV Rewind (Sony)"},
+ {d:1960,t:"I Dream of Jeannie",y:"1965–1970",g:"Fantasy sitcom",src:"yt",id:"GuUzFUWsws4",ep:"“The Americanization of Jeannie” (S1 E8)",by:"Classic TV Rewind (Sony)"},
+ {d:1960,t:"The Flying Nun",y:"1967–1970",g:"Sitcom",src:"yt",id:"O_Ep22fnsrE",ep:"Pilot (S1 E1)",by:"Classic TV Rewind (Sony)"},
+ {d:1960,t:"The Prisoner",y:"1967–1968",g:"Spy / sci-fi",src:"yt",id:"osNmf_zmSyE",ep:"“Arrival” (Episode 1)",by:"Shout! Studios"},
+ // ---------- 1970s ----------
+ {d:1970,t:"The Carol Burnett Show",y:"1967–1978",g:"Variety / sketch",src:"yt",id:"BJoquLfQdCM",ep:"Season 8, Episode 10 — with Maggie Smith",by:"The Carol Burnett Show Official"},
+ {d:1970,t:"The Partridge Family",y:"1970–1974",g:"Musical sitcom",src:"yt",id:"rpSHMHta2Kg",ep:"“Old Scrapmouth” (S1 E16)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"All in the Family",y:"1971–1979",g:"Sitcom",src:"yt",id:"KfPD05CnQ0k",ep:"“Judging Books by Covers” (S1 E5)",by:"The Norman Lear Effect (Sony)"},
+ {d:1970,t:"Doctor Who",y:"1963–1989",g:"Sci-fi",src:"yt",id:"Tib9ycP-xzI",ep:"Season 9 (1972), complete — the Third Doctor",by:"Doctor Who: Classic (BBC Studios)"},
+ {d:1970,t:"The Jeffersons",y:"1975–1985",g:"Sitcom",src:"yt",id:"P3s5mOW5voc",ep:"“Former Neighbors” (S1 E11)",by:"The Norman Lear Effect (Sony)"},
+ {d:1970,t:"Barney Miller",y:"1975–1982",g:"Sitcom",src:"yt",id:"7GsARfMYpjE",ep:"“Ramon” (S1 E1)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Starsky & Hutch",y:"1975–1979",g:"Police drama",src:"yt",id:"dejmQukKMIc",ep:"“Savage Sunday” (S1 E1)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Charlie's Angels",y:"1976–1981",g:"Crime drama",src:"yt",id:"IK8qtCRd688",ep:"“Angel Trap” (S1 E13)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Fantasy Island",y:"1977–1984",g:"Drama",src:"yt",id:"f5pYkiNIIiA",ep:"“Best Seller / The Tomb” (S2 E4)",by:"Classic TV Rewind (Sony)"},
+ {d:1970,t:"Benson",y:"1979–1986",g:"Sitcom",src:"yt",id:"dVbH3DvqJYo",ep:"“Conflict of Interest” (S1 E5)",by:"Classic TV Rewind (Sony)"},
+ // ---------- 1980s ----------
+ {d:1980,t:"Diff'rent Strokes",y:"1978–1986",g:"Sitcom",src:"yt",id:"l0XeXz4d1a0",ep:"“The Bus” (S3 E14)",by:"Classic TV Rewind (Sony)"},
+ {d:1980,t:"The Facts of Life",y:"1979–1988",g:"Sitcom",src:"yt",id:"tnI6aGh4m1E",ep:"“Who Am I?” (S2 E4)",by:"Classic TV Rewind (Sony)"},
+ {d:1980,t:"The Greatest American Hero",y:"1981–1983",g:"Superhero comedy",src:"yt",id:"DIIQ6Xhmo-0",ep:"Pilot (S1 E1, feature length)",by:"FilmRise"},
+ {d:1980,t:"The Joy of Painting",y:"1983–1994",g:"Instructional",src:"ytl",id:"PLAEQD0ULngi69x_7JbQvSMprLRK_KSVLu",ep:"Season 1, complete — with Bob Ross",by:"Bob Ross (official channel)"},
+ {d:1980,t:"Who's the Boss?",y:"1984–1992",g:"Sitcom",src:"yt",id:"XvxXT0yWIMY",ep:"“Briefless Encounter” (S1 E2)",by:"Throwback TV (Sony)"},
+ {d:1980,t:"Highway to Heaven",y:"1984–1989",g:"Drama",src:"ytl",id:"PL4B59KBBrmWk4Zy5lzxDzShMN3tw-ZBz_",ep:"Season 1 playlist",by:"Highway to Heaven – Full Episodes (FilmRise)"},
+ {d:1980,t:"ALF",y:"1986–1990",g:"Sitcom",src:"yt",id:"N7hfv7nl9vM",ep:"“A.L.F.” (S1 E1)",by:"Shout! Studios"},
+ {d:1980,t:"21 Jump Street",y:"1987–1991",g:"Police drama",src:"yt",id:"RcQvkDvx8TE",ep:"Season 1, complete",by:"21 Jump Street – Full Episodes (FilmRise)"},
+ {d:1980,t:"Unsolved Mysteries",y:"1987–2002",g:"True crime / mystery",src:"yt",id:"mYJemID1SMk",ep:"Season 1, Episode 10 — with Robert Stack",by:"FilmRise True Crime"},
+ // ---------- 1990s ----------
+ {d:1990,t:"Mr. Bean",y:"1990–1995",g:"Comedy",src:"yt",id:"MxPvcpUI1cg",ep:"“Mr. Bean” (Episode 1)",by:"Mr Bean (official channel)"},
+ {d:1990,t:"Baywatch",y:"1989–2001",g:"Action drama",src:"yt",id:"5A2_22saFVc",ep:"“Tequila Bay” (S3 E3)",by:"Baywatch (official channel)"},
+ {d:1990,t:"Mad About You",y:"1992–1999",g:"Sitcom",src:"yt",id:"zaN9P62Hf2I",ep:"“Happy Anniversary” (S1 E22)",by:"Throwback TV (Sony)"},
+ {d:1990,t:"The Nanny",y:"1993–1999",g:"Sitcom",src:"yt",id:"bnbWW4VqiRI",ep:"“The Butler, the Husband, the Wife and Her Mother” (S1 E6)",by:"The Nanny (Sony)"},
+ {d:1990,t:"Party of Five",y:"1994–2000",g:"Family drama",src:"yt",id:"trMdyXMqgI0",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"},
+ {d:1990,t:"NewsRadio",y:"1995–1999",g:"Sitcom",src:"yt",id:"AkmdHYSbTS8",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"},
+ {d:1990,t:"Goosebumps",y:"1995–1998",g:"Kids' horror anthology",src:"yt",id:"tb32iU1VAmY",ep:"Season 1 marathon",by:"Goosebumps (Scholastic)"},
+ {d:1990,t:"Forensic Files",y:"1996–2011",g:"True crime",src:"yt",id:"ctYrLDhEaxI",ep:"“The Disappearance of Helle Crafts” (S1 E1)",by:"FilmRise True Crime"},
+ {d:1990,t:"Dawson's Creek",y:"1998–2003",g:"Teen drama",src:"yt",id:"g6KVHLIDmeA",ep:"Pilot (S1 E1)",by:"Throwback TV (Sony)"}
+];
+
+const DECADES = [
+ {d:1960,c:"var(--c60)",blurb:"Westerns, witches and the golden age of the sitcom.",
+  more:["The Twilight Zone","Star Trek","Gilligan's Island","Get Smart","Batman","The Munsters","Green Acres","Mission: Impossible","Gunsmoke","Hogan's Heroes"]},
+ {d:1970,c:"var(--c70)",blurb:"Norman Lear, cop shows and Saturday-night variety.",
+  more:["M*A*S*H","Happy Days","The Brady Bunch","The Mary Tyler Moore Show","Sanford and Son","Good Times","Three's Company","Little House on the Prairie","Columbo","Taxi","Laverne & Shirley","The Waltons"]},
+ {d:1980,c:"var(--c80)",blurb:"Family sitcoms, action hours and happy little trees.",
+  more:["Cheers","The Cosby Show","Family Ties","The Golden Girls","Dallas","Magnum, P.I.","The A-Team","Knight Rider","Miami Vice","Hill Street Blues","Married... with Children","Full House"]},
+ {d:1990,c:"var(--c90)",blurb:"Must-see TV, teen drama and true crime.",
+  more:["Seinfeld","Friends","The Simpsons","ER","The X-Files","Frasier","Home Improvement","The Fresh Prince of Bel-Air","Beverly Hills, 90210","Roseanne","Law & Order","Buffy the Vampire Slayer"]}
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc = encodeURIComponent;
+
+function embedUrl(s){
+  if(s.src==="ia")  return "https://archive.org/embed/"+s.id+"?autoplay=1";
+  if(s.src==="ytl") return "https://www.youtube.com/embed/videoseries?list="+s.id+"&autoplay=1&rel=0";
+  return "https://www.youtube.com/embed/"+s.id+"?autoplay=1&rel=0";
+}
+function pageUrl(s){
+  if(s.src==="ia")  return "https://archive.org/details/"+s.id;
+  if(s.src==="ytl") return "https://www.youtube.com/playlist?list="+s.id;
+  return "https://www.youtube.com/watch?v="+s.id;
+}
+function moreUrl(s){
+  return s.src==="ia"
+    ? "https://archive.org/search?query="+enc(s.t)+"&and%5B%5D=mediatype%3A%22movies%22"
+    : "https://www.youtube.com/results?search_query="+enc(s.t+" full episode");
+}
+
+// ----- render -----
+const main = $("#main"), tabs = $("#tabs");
+let current = "all";
+
+function render(){
+  tabs.innerHTML = [{k:"all",l:"All decades",c:"var(--accent)"}]
+    .concat(DECADES.map(x=>({k:String(x.d)+"s",l:x.d+"s",c:x.c})))
+    .map(x=>`<button class="tab" role="tab" data-k="${x.k}" style="--tc:${x.c}">${x.l}</button>`).join("");
+
+  main.innerHTML = DECADES.map(dec=>{
+    const list = SHOWS.map((s,i)=>({s,i})).filter(o=>o.s.d===dec.d);
+    return `<section class="decade" id="sec-${dec.d}" data-k="${dec.d}s" style="--dc:${dec.c}">
+      <div class="dhead"><h2>The ${dec.d}s</h2><p>${esc(dec.blurb)} · <span class="count">${list.length}</span> shows to watch</p></div>
+      <div class="grid">${list.map(({s,i})=>`
+        <button class="card" data-i="${i}" data-s="${esc((s.t+" "+s.g+" "+s.ep+" "+s.y).toLowerCase())}">
+          <span class="genre">${esc(s.g)}</span>
+          <span class="top"><h3>${esc(s.t)}</h3><span class="yrs">${esc(s.y)}</span></span>
+          <span class="ep">${esc(s.ep)}</span>
+          <span class="play"><b>▶</b>Watch episode</span>
+        </button>`).join("")}
+      </div>
+      <div class="more">
+        <h4>More hits of the ${dec.d}s</h4>
+        <p>No free, officially posted full episode to embed for these. Each link shows where the series is streaming.</p>
+        <div class="chips">${dec.more.map(m=>`<a href="https://www.justwatch.com/us/search?q=${enc(m)}" target="_blank" rel="noopener">${esc(m)}</a>`).join("")}</div>
+      </div>
+    </section>`;
+  }).join("");
+}
+
+function apply(){
+  const q = $("#q").value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll("section.decade").forEach(sec=>{
+    const inDecade = current==="all" || sec.dataset.k===current;
+    let n = 0;
+    sec.querySelectorAll(".card").forEach(c=>{
+      const ok = !q || c.dataset.s.includes(q);
+      c.style.display = ok ? "" : "none";
+      if(ok) n++;
+    });
+    sec.querySelector(".more").style.display = q ? "none" : "";
+    sec.style.display = (inDecade && (n>0 || !q)) ? "" : "none";
+    if(inDecade) shown += n;
+  });
+  $("#empty").style.display = shown ? "none" : "block";
+  tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", String(t.dataset.k===current)));
+}
+
+function setDecade(k, push){
+  current = DECADES.some(x=>x.d+"s"===k) ? k : "all";
+  if(push){ try{ location.hash = current==="all" ? "all" : current; }catch(e){} }
+  apply();
+}
+
+// ----- player -----
+const modal = $("#modal"), screen = $("#screen");
+let lastFocus = null;
+function openShow(i){
+  const s = SHOWS[i]; if(!s) return;
+  lastFocus = document.activeElement;
+  $("#mt").textContent = s.t+" ("+s.y+")";
+  $("#me").textContent = s.ep+" · via "+s.by;
+  const mo = $("#mo"); mo.href = pageUrl(s); mo.textContent = s.src==="ia" ? "Open on Internet Archive" : "Open on YouTube";
+  $("#mm").href = moreUrl(s);
+  screen.innerHTML = "";
+  const f = document.createElement("iframe");
+  f.src = embedUrl(s);
+  f.title = s.t+" — "+s.ep;
+  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  screen.appendChild(f);
+  modal.classList.add("on");
+  document.body.style.overflow = "hidden";
+  $("#mx").focus();
+}
+function closeShow(){
+  modal.classList.remove("on");
+  screen.innerHTML = "";               // stops playback
+  document.body.style.overflow = "";
+  if(lastFocus) lastFocus.focus();
+}
+
+// ----- events -----
+render();
+tabs.addEventListener("click", e=>{ const t = e.target.closest(".tab"); if(t){ setDecade(t.dataset.k, true); window.scrollTo({top:0}); }});
+main.addEventListener("click", e=>{ const c = e.target.closest(".card"); if(c) openShow(+c.dataset.i); });
+$("#q").addEventListener("input", apply);
+$("#mx").addEventListener("click", closeShow);
+modal.addEventListener("click", e=>{ if(e.target===modal) closeShow(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && modal.classList.contains("on")) closeShow(); });
+window.addEventListener("hashchange", ()=>setDecade(location.hash.slice(1), false));
+setDecade(location.hash.slice(1), false);
+if(location.protocol==="file:") $("#notice").classList.add("on");
+</script>
+</body>
+</html>
