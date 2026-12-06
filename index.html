@@ -330,6 +330,7 @@ function setDecade(k, push){
 const modal = $("#modal"), screen = $("#screen");
 let lastFocus = null;
 function showModal(o){
+  try{ if(window.goatcounter && goatcounter.count) goatcounter.count({path:"play: "+o.title, title:o.title, event:true}); }catch(e){}
   lastFocus = document.activeElement;
   $("#mt").textContent = o.title;
   $("#me").textContent = o.sub;
@@ -391,5 +392,6 @@ window.addEventListener("hashchange", ()=>setDecade(location.hash.slice(1), fals
 setDecade(location.hash.slice(1), false);
 if(location.protocol==="file:") $("#notice").classList.add("on");
 </script>
+<script data-goatcounter="https://rerunhub.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
